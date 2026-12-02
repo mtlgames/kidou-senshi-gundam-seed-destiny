@@ -15,12 +15,22 @@ helps most.
 |---|---|
 | Dialogue: shopkeepers, unlock messages, win quotes, new game and link messages | Translated |
 | Pilot and mobile suit name plates, stage names, shop items, mode descriptions | Translated |
-| Title screen | Translated (logo and copyright line redrawn in English) |
+| Title screen | Official English logo (original small Japanese ruby retained); English copyright line |
 | CHALLENGE MODE mission text | Translated (only mission 1 checked in play; 2-10 unlock after clearing) |
 | Ending staff roll | Translated |
 | Bonus game "MS Gundam SEED Battle Assault" | Already English in the original, unchanged |
 
-Known issues: CHALLENGE MODE missions 2-10 not checked in game; faint traces of the old title art may remain.
+Known issues: CHALLENGE MODE missions 2-10 not checked in game. Title-logo colors use the original GBA palettes.
+
+v1.1 fixes the scrambled title graphics reported in #1 and uses the approved official English franchise logo.
+
+Apply the patch to a clean Japanese ROM, not a v1.0 patched ROM. Existing EEPROM saves remain compatible;
+start from a cold boot instead of an old savestate. Tested with Mesen 2 using a GBA BIOS.
+
+| ROM | Size | CRC32 | MD5 | SHA-1 |
+|---|---|---|---|---|
+| Japanese base (`1801 - Kidou Senshi Gundam Seed Destiny (J)(Caravan).gba`) | 8,388,608 bytes | `AA250CCA` | `fa72eb309a2c87d0cc50a00d0775950c` | `64eea52cd909669a972c091869c5f47865863bc0` |
+| English v1.1 result | 16,777,216 bytes | `20971CD4` | `f6b98d05c9172729892287ac5b9ab362` | `799c9840a537e94afffb6573e94767b2c22cf08a` |
 
 ## What's here
 
@@ -43,7 +53,7 @@ Needs Python 3.12+ (with Pillow), [armips](https://github.com/Kingcom/armips) at
 own dump of the Japanese game.
 
 ```sh
-git clone https://github.com/minhnhattonthat/kidou-senshi-gundam-seed-destiny
+git clone https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny
 cd kidou-senshi-gundam-seed-destiny
 # copy your dump to: rom/1801 - Kidou Senshi Gundam Seed Destiny (J)(Caravan).gba
 #   (8388608 bytes, SHA-1 64eea52cd909669a972c091869c5f47865863bc0; the build refuses any other dump, see rom.sha1)
@@ -63,4 +73,4 @@ Tools and English translation: MIT. The original Japanese text in `script/` is B
 translation can be checked against it. Mobile Suit Gundam SEED Destiny is (c) Sotsu Agency, Sunrise, MBS; the game is
 (c) Bandai. This project is not affiliated with them. Do not share patched ROMs.
 
-The translation was made with extensive AI assistance (Claude by Anthropic). Corrections are very welcome.
+The translation was made with extensive AI assistance (Claude by Anthropic; subsequent fixes with Codex). Corrections are very welcome.

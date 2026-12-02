@@ -1,7 +1,7 @@
 """Local release: build -> check -> smoke -> leftover-Japanese scan -> BPS (made + re-applied) -> README -> zip.
 Stops at the first failure. Never uploads anything.
 
-    python -X utf8 tools/release.py [--version 1.0]
+    python -X utf8 tools/release.py [--version 1.1] [--force]
 """
 import argparse
 import hashlib
@@ -21,7 +21,8 @@ import build  # noqa: E402
 KNOWN_ISSUES = [
     'CHALLENGE MODE: only mission 1 of the pause-screen mission text was checked in-game; later missions use the '
     'same English fragments but their layout was not verified.',
-    'The title logo was redrawn by script (GUNDAM / MOBILE SUIT); faint traces of the old art may remain.',
+    'The approved official English title logo retains its small Japanese ruby lettering. Colors are adapted '
+    'to the original GBA palettes.',
     'The embedded bonus game "MS Gundam SEED Battle Assault" was already in English and is unchanged.',
 ]
 
@@ -56,28 +57,40 @@ def readme(version, orig, built):
         '', 'Tested in Mesen 2 (GBA, with a real BIOS). Start from a cold boot, not from an old savestate.',
         'Saves (EEPROM) from the Japanese game keep working.', '',
         'Known issues:'] + ['  - ' + k for k in KNOWN_ISSUES] + [
-        '', 'Credits: translation, hacking and tools by the project team, with AI assistance (Claude).',
+        '', 'Credits: translation, hacking and tools by the project team, with AI assistance (Claude and Codex).',
         'Mobile Suit Gundam SEED Destiny (c) Sotsu Agency, Sunrise, MBS. Game (c) Bandai 2004.', '']
     return '\n'.join(lines)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--version', default='1.0')
+    ap.add_argument('--version', default='1.1')
+    ap.add_argument('--force', action='store_true', help='overwrite local files for an existing version')
     a = ap.parse_args()
+    out = ROOT / 'release'
+    name = 'Gundam_SEED_Destiny_GBA_EN_v%s' % a.version
+    if not a.force and any((out / (name + ext)).exists() for ext in ('.bps', '.zip')):
+        raise SystemExit('release files already exist; choose a new version or explicitly use --force')
     py = [sys.executable, '-X', 'utf8']
     run(py + ['tools/check.py'], 'check (tests + lint)')
     run(py + ['build.py', 'english'], 'build')
     built_path = ROOT / 'build/gsd_en.gba'
     run(py + [str(SKILL / 'emu.py'), str(built_path), '--out', 'work/qa/release_smoke', '--route',
               'tools/routes/boot.txt', '--smoke', '--timeout', '200'], 'smoke')
+    for route in ('title', 'title-menu'):
+        run(py + [str(SKILL / 'emu.py'), str(built_path), '--out', 'work/qa/release_' + route,
+                  '--route', 'tools/routes/' + route + '.txt', '--smoke', '--timeout', '200'], route + ' smoke')
+    manifests = sorted((ROOT / 'work/qa').rglob('manifest.tsv'))
+    if not manifests:
+        raise SystemExit('no visual-QA manifest; review the changed scenes before release')
+    for manifest in manifests:
+        run(py + [str(SKILL / 'qa_gate.py'), 'check', str(manifest), str(manifest.parent / 'verdicts')],
+            'visual QA: ' + str(manifest.relative_to(ROOT)))
     lo, hi = build.tm.REGION  # skip asm/main.asm code at build.CODE (its bytes decode as kana)
     run(py + [str(SKILL / 'jp_left.py'), str(built_path), '--tbl', 'tbl/jp.tbl', '--range',
               '%X-%X' % (lo, build.CODE), '--range', '%X-%X' % (build.CODE + 0x100, hi)],
         'leftover Japanese in the script region')
-    out = ROOT / 'release'
     out.mkdir(exist_ok=True)
-    name = 'Gundam_SEED_Destiny_GBA_EN_v%s' % a.version
     patch = out / (name + '.bps')
     run(py + [str(SKILL / 'bps.py'), 'make', str(build.tm.ORIG), str(built_path), str(patch)], 'bps make + verify')
     text = readme(a.version, build.tm.rom(), built_path.read_bytes())
