@@ -1,0 +1,6 @@
+# Cold boot through the title and G.U.N.D.A.M. M.O.S. splash to MAIN MENU.
+1700 -
+8 start
+400 -
+8 start
+600 -

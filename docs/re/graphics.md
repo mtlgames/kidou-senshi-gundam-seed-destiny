@@ -7,7 +7,7 @@ the archive override (asm ArcLookup + build.py OVERRIDE table); generator: `tool
 
 | # | Screen(s) | What | Source | Format / notes | Status |
 |---|---|---|---|---|---|
-| 1 | title | logo 機動戦士 ガンダム + ruby シード デスティニー | arc 2.13 tiles, 2.14 map (30x20), 2.15 pal | edited art assets/title_logo_en.png (tools/logo_gen.py, one-off, Windows fonts), re-encoded by tools/logo.py | done |
+| 1 | title | logo 機動戦士 ガンダム + ruby シード デスティニー | arc 2.13 tiles, 2.14 map (30x20), 2.15 pal | official English-site logo compiled by tools/logo_gen.py; tools/logo.py uses zero-based tile indices (2.13 includes blank tile 0, loads at 0x06008000); 407/512 tiles, original palettes | issue #1 fixed; official ruby approved D7; cold boot `work/qa/issue-1/title-fixed/` |
 | 1b | title | ©創通エージェンシー・サンライズ・毎日放送 | arc 2.6 sprites, tiles 0x86-0xC1 | ink 1 / shadow 2 | done |
 | 2 | main menu | mode description ticker (9 lines) | arc 3.29 map + 3.28 tiles, 3.32 map + 3.31 tiles | tools/ticker.py | done |
 | 3 | MS SELECT, COMMAND SELECT, VS, win quote, RESULT | pilot name plates (28) | arc 4.82-4.109 | 104x8 row; widths table x55 copies | done |

@@ -1,2 +1,2 @@
-# cold boot to the title screen
+# Cold boot into the attract demo (use title.txt to inspect the title screen).
 1800 -

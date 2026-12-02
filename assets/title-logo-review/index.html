@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Issue #1 — official logo preview</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 28px; background: #151922; color: #eef1f6; font: 15px/1.5 system-ui, sans-serif; }
+  main { width: 1024px; max-width: 100%; margin: auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  p { color: #bbc5d5; margin: 4px 0 22px; }
+  .grid { display: flex; gap: 24px; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figcaption { margin: 0 0 10px; }
+  .large { width: 480px; height: 320px; image-rendering: pixelated; background: black; }
+  .details { display: flex; align-items: center; gap: 60px; margin-top: 26px; }
+  .original { background: #090c13; padding: 12px; }
+  a { color: #90cbff; }
+  footer { margin-top: 22px; color: #bbc5d5; max-width: 950px; }
+</style>
+<main>
+  <h1>Official logo · title screen preview</h1>
+  <p>Issue #1 · Artwork mockup only · No ROM changes</p>
+  <div class="grid">
+    <figure><figcaption>Current v1.0 · 2×</figcaption><img class="large" src="current.png" alt="Current title screen"></figure>
+    <figure><figcaption>Official English-site logo · 2×</figcaption><canvas class="large" id="preview" width="240" height="160"></canvas></figure>
+  </div>
+  <div class="details">
+    <figure><figcaption>Native GBA size · 240 × 160</figcaption><canvas id="native" width="240" height="160"></canvas></figure>
+    <figure><figcaption>Official source · unchanged</figcaption><img class="original" src="official-logo.png" alt="Official Gundam SEED Destiny logo" width="402" height="154"></figure>
+  </div>
+  <footer>
+    <a href="https://en.gundam-official.com/seed/destiny/">Source: official English SEED Destiny website</a>.
+    The supplied logo retains small Japanese ruby lettering. This preview preserves it.
+    Logo placement: (4, 3), 232 × 80 pixels. Browser colors and alpha; GBA palette/tile conversion and emulator QA remain pending approval.
+  </footer>
+</main>
+<script>
+  async function load(src) {
+    const image = new Image();
+    image.src = src;
+    await image.decode();
+    return image;
+  }
+  Promise.all(['background.png', 'current.png', 'official-logo.png'].map(load)).then(([background, current, logo]) => {
+    const preview = document.querySelector('#preview');
+    const context = preview.getContext('2d');
+    context.drawImage(background, 0, 0);
+    context.drawImage(current, 0, 92, 240, 68, 0, 92, 240, 68);
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(logo, 4, 3, 232, 80);
+    document.querySelector('#native').getContext('2d').drawImage(preview, 0, 0);
+    window.previewReady = true;
+  });
+</script>
+</html>

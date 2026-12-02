@@ -1,0 +1,4 @@
+# Cold boot, leave the attract demo with START, then inspect the settled title.
+1700 -
+8 start
+400 -

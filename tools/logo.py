@@ -1,10 +1,10 @@
-"""Title logo (BG1 on the title screen): tiles arc 2.13 (loaded at VRAM tile 1), map 2.14 (30x20, 16-byte
+"""Title logo (BG1 on the title screen): tiles arc 2.13 (loaded at VRAM tile 0), map 2.14 (30x20, 16-byte
 header, u16 entries tile|hflip<<10|vflip<<11|pal<<12), palettes 2.15 (raw 8x16 BGR555).
 
     decode(rom) -> PIL RGB image 240x160
     encode(rom, img) -> (tiles bytes, map bytes) for the archive override: each 8x8 cell takes the logo palette
     that matches it best, pixels snap to that palette, identical tiles are shared.
-The English artwork lives in assets/title_logo_en.png (made once by tools/logo_gen.py, then hand-checked).
+The English artwork lives in assets/title_logo_en.png (compiled from the approved official PNG by tools/logo_gen.py).
 """
 import struct
 import sys
@@ -46,11 +46,11 @@ def decode(rom):
     for r in range(H):
         for c in range(W):
             e = ent[r * W + c]
-            t, hf, vf, p = (e & 1023) - 1, e >> 10 & 1, e >> 11 & 1, e >> 12
+            t, hf, vf, p = e & 1023, e >> 10 & 1, e >> 11 & 1, e >> 12
             for y in range(8):
                 for x in range(8):
                     sx, sy = (7 - x) if hf else x, (7 - y) if vf else y
-                    v = tiles[t * 32 + sy * 4 + sx // 2] >> (4 * (sx & 1)) & 15 if t >= 0 else 0
+                    v = tiles[t * 32 + sy * 4 + sx // 2] >> (4 * (sx & 1)) & 15
                     px[c * 8 + x, r * 8 + y] = pals[p][v] if v else (0, 0, 0)
     return img
 
@@ -65,7 +65,7 @@ def encode(rom, img):
     cand = used_palettes(rom)
     px = img.convert('RGB').load()
     opx = decode(rom).load()
-    tiles = [orig_tiles[i:i + 32] for i in range(0, len(orig_tiles), 32)]  # block tile k = VRAM tile k+1
+    tiles = [orig_tiles[i:i + 32] for i in range(0, len(orig_tiles), 32)]  # block tile k = VRAM tile k
     index, ent = {}, []
 
     def dist(a, b):
@@ -97,8 +97,8 @@ def encode(rom, img):
             if t not in index:
                 index[t] = len(tiles)
                 tiles.append(t)
-            ent.append((index[t] + 1) | p << 12)
-    assert len(tiles) + 1 <= 0x200, 'logo needs %d tiles (BG1 char block holds 512)' % (len(tiles) + 1)
+            ent.append(index[t] | p << 12)
+    assert len(tiles) <= 0x200, 'logo needs %d tiles (BG1 char block holds 512)' % len(tiles)
     return b''.join(tiles), hdr + struct.pack('<%dH' % len(ent), *ent)
 
 
