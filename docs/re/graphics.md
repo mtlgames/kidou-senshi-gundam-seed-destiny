@@ -9,6 +9,7 @@ the archive override (asm ArcLookup + build.py OVERRIDE table); generator: `tool
 |---|---|---|---|---|---|
 | 1 | title | logo 機動戦士 ガンダム + ruby シード デスティニー | arc 2.13 tiles, 2.14 map (30x20), 2.15 pal | official English-site logo compiled by tools/logo_gen.py; tools/logo.py uses zero-based tile indices (2.13 includes blank tile 0, loads at 0x06008000); 407/512 tiles, original palettes | issue #1 fixed; official ruby approved D7; cold boot `work/qa/issue-1/title-fixed/` |
 | 1b | title | ©創通エージェンシー・サンライズ・毎日放送 | arc 2.6 sprites, tiles 0x86-0xC1 | ink 1 / shadow 2 | done |
+| 1c | combined title | GSD + Battle Assault logos | arc 0.13 tiles, 0.14 map (30x20), palettes 0.5 / 0.6 | GSD logo box (8,14,163,59); `tools/logo.py` `encode_combined` draws the approved official art at (8,15,163,56); Battle Assault logo untouched | issue #2, asset previewed, in-game QA pending |
 | 2 | main menu | mode description ticker (9 lines) | arc 3.29 map + 3.28 tiles, 3.32 map + 3.31 tiles | tools/ticker.py | done |
 | 3 | MS SELECT, COMMAND SELECT, VS, win quote, RESULT | pilot name plates (28) | arc 4.82-4.109 | 104x8 row; widths table x55 copies | done |
 | 4 | MS SELECT, COMMAND SELECT, MS SETTING, VS, NEXT STAGE | MS names (30) | arc 7.20-7.49 | name = tiles 14-27; widths table x55 | done |
@@ -17,6 +18,7 @@ the archive override (asm ArcLookup + build.py OVERRIDE table); generator: `tool
 | 7 | VS link | 接続中…… | script 0C7330 | dialogue engine | done |
 | 9 | ending | staff roll (6 pages, katakana names) | arc 12.10-12.21 (tiles/map pairs, pal 12.9) | tools/credits.py, Western order, Hepburn | done |
 | 8 | CHALLENGE pause | mission text (e.g. 3HITコンボを決めろ!) | sheet ROM 0x704A2C (Le, ref 0x027304; decoded into IWRAM 0x03001BB0, cannot grow) + frame bank table 0x0BB370 (56 sprite frames); composer 0x08027F48.., command lists per MS (Le, table 0x1792D0) advance x via jump table 0x0282E0 | tools/chal.py; missions 2-10 not seen in-game | done (partly verified) |
+| 10 | TRAINING MENU | values (する / うしろ / ふつう / つよい, ARMORED...) | standalone Le bank ROM 0x70648C (6016 bytes = 47 rows of 32x8 strips), loaded to IWRAM 0x03001BB0 at frame 9516 (Le source 0x08706492) and uploaded to OBJ tiles 644+4*row; row 34 = する | values are pre-rendered word strips; the menu row table has not been mapped yet | issue #2 remaining |
 
 States: work/states/mainmenu.mss, shop.mss, winquote.mss, fight_start.mss; survey tours work/qa/survey/m1-m8
 (cursor routes from mainmenu.mss, see tools/routes/). Challenge pause: work/qa/survey/m5/s001560.mss + START.

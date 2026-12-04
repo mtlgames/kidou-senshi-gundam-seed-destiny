@@ -34,6 +34,8 @@ MS = {20: ['STRIKE GUNDAM'], 21: ['AEGIS GUNDAM'], 22: ['BUSTER GUNDAM'], 23: ['
 
 
 # arc 4.112-4.136: stage names on NEXT STAGE, 128x16 as four 32x16 sprites; centred, outline 1, row gradient
+# The strip is placed at x=120, so only the left 120 px are on screen; names wider than that are squeezed to fit.
+STAGE_VISIBLE = 120
 STAGES = {112: 'Heliopolis', 113: 'Archangel Descent', 114: 'Onogoro Island', 115: 'Debris Belt', 116: 'GENESIS',
           117: 'Orb Waters', 118: 'Alaska', 119: 'Orb Battlefield', 120: 'PLANT Interior', 121: 'Panama',
           122: 'North African Desert', 123: 'Colony Mendel', 124: 'North Africa (Dawn)',
@@ -140,8 +142,11 @@ def stage_plate(fnt, text):
     rows = fnt.draw(text)  # 16 rows; ink is D/B/C, the 1 px shadow is 4/7
     w = len(rows[0])
     assert w + 2 <= 128, '%r is %d px' % (text, w + 2)
+    if w > STAGE_VISIBLE:  # only 120 px of the strip are on screen (placed at x=120)
+        rows = [[r[min(w - 1, (x * w) // STAGE_VISIBLE)] for x in range(STAGE_VISIBLE)] for r in rows]
+        w = STAGE_VISIBLE
     ink = [[1 if v in (0xB, 0xC, 0xD) else 0 for v in r] for r in rows]
-    ox = (128 - w) // 2
+    ox = (STAGE_VISIBLE - w) // 2
     img = [[0] * 128 for _ in range(16)]
     for y in range(16):
         for x in range(w):
@@ -234,4 +239,6 @@ def build(rom):
         from PIL import Image
         tiles, tmap = logo.encode(rom, Image.open(art))
         out += [(2, 13, tiles), (2, 14, tmap)]
+    tiles, tmap = logo.encode_combined(rom, logo.combined_art(rom))
+    out += [(0, 13, tiles), (0, 14, tmap)]
     return out
