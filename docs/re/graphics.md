@@ -18,7 +18,7 @@ the archive override (asm ArcLookup + build.py OVERRIDE table); generator: `tool
 | 7 | VS link | 接続中…… | script 0C7330 | dialogue engine | done |
 | 9 | ending | staff roll (6 pages, katakana names) | arc 12.10-12.21 (tiles/map pairs, pal 12.9) | tools/credits.py, Western order, Hepburn | done |
 | 8 | CHALLENGE pause | mission text (e.g. 3HITコンボを決めろ!) | sheet ROM 0x704A2C (Le, ref 0x027304; decoded into IWRAM 0x03001BB0, cannot grow) + frame bank table 0x0BB370 (56 sprite frames); composer 0x08027F48.., command lists per MS (Le, table 0x1792D0) advance x via jump table 0x0282E0 | tools/chal.py; missions 2-10 not seen in-game | done (partly verified) |
-| 10 | TRAINING MENU | values (する / うしろ / ふつう / つよい, ARMORED...) | standalone Le bank ROM 0x70648C (6016 bytes = 47 rows of 32x8 strips), loaded to IWRAM 0x03001BB0 at frame 9516 (Le source 0x08706492) and uploaded to OBJ tiles 644+4*row; row 34 = する | values are pre-rendered word strips; the menu row table has not been mapped yet | issue #2 remaining |
+| 10 | TRAINING MENU | values (する / うしろ / ふつう / つよい, ARMORED...) | standalone Le bank ROM 0x70648C (6016 bytes = 47 rows of 32x8 strips), loaded to IWRAM 0x03001BB0 at frame 9516 (Le source 0x08706492) and uploaded to OBJ tiles 644+4*row; row 34 = する | tools/menu.py rewrites the label/value strips (ARMORED, GUARD, GRAB, DO, BACK, HARD, NORM) and rebuilds the bank in the expansion area; pointer literal 0x25B28 patched; in-game `work/qa/issue-2/menu-final/` | done |
 
 States: work/states/mainmenu.mss, shop.mss, winquote.mss, fight_start.mss; survey tours work/qa/survey/m1-m8
 (cursor routes from mainmenu.mss, see tools/routes/). Challenge pause: work/qa/survey/m5/s001560.mss + START.

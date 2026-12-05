@@ -21,6 +21,7 @@ import chal  # noqa: E402
 import check_rom  # noqa: E402
 import gfx  # noqa: E402
 import le  # noqa: E402
+import menu  # noqa: E402
 import render  # noqa: E402
 import textmap as tm  # noqa: E402
 from tbl import Table  # noqa: E402
@@ -34,7 +35,7 @@ OVERRIDE = 0x800800       # archive overrides: u8 group, u8 item, u16 0, u32 add
 TEXT = 0x801000           # strings and their cell banks, then rebuilt graphics (tools/gfx.py)
 # bytes the English build may change outside the expansion area (romdiff gate)
 PATCHED = [(0x000CAC, 0x000CB4), (0x031BEC, 0x031BF0), (0x031EA8, 0x031EAC), (0x032550, 0x032558),
-           (0x0325F2, 0x0325FA), tm.REGION,
+           (0x0325F2, 0x0325FA), tm.REGION, (menu.LITERAL, menu.LITERAL + 4),
            (0x027304, 0x027308), (0x0282E0, 0x0282E0 + 33 * 4), (0x0BB370, 0x0BB370 + 56 * 4)]  # tools/chal.py
 
 
@@ -118,6 +119,11 @@ def build(mode, qa=None):
     for off, data in gfx.width_patches(orig):
         put(rom, off, data)
     blob, patches = chal.build(orig, fnt, at)  # CHALLENGE pause-screen mission fragments
+    put(rom, at, blob)
+    at = (at + len(blob) + 3) & ~3
+    for off, data in patches:
+        put(rom, off, data)
+    blob, patches = menu.build(orig, at)  # TRAINING MENU word bank
     put(rom, at, blob)
     at = (at + len(blob) + 3) & ~3
     for off, data in patches:
