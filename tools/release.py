@@ -23,6 +23,8 @@ KNOWN_ISSUES = [
     'same English fragments but their layout was not verified.',
     'The approved official English title logo retains its small Japanese ruby lettering. Colors are adapted '
     'to the original GBA palettes.',
+    'The combined GUNDAM SEED + Battle Assault title screen was patched but could not be checked in game yet: '
+    'the bonus game must be bought (US GUNDAM SEED) in the shop first.',
     'The embedded bonus game "MS Gundam SEED Battle Assault" was already in English and is unchanged.',
 ]
 
@@ -51,7 +53,8 @@ def readme(version, orig, built):
         '', 'What is translated:',
         '  - all dialogue: shop keepers, unlock messages, win quotes for every pilot, new game / link messages',
         '    (new proportional font)',
-        '  - pilot and mobile suit name plates, stage names, shop item names, main-menu mode descriptions',
+        '  - pilot and mobile suit name plates, stage names, shop item names, main-menu mode descriptions,',
+        '    TRAINING MENU settings',
         '  - title logo and copyright line, CHALLENGE MODE mission text, ending staff roll',
         '', 'Names follow the official English spellings (Shinn Asuka, Athrun Zala, Lunamaria Hawke, Saviour...).',
         '', 'Tested in Mesen 2 (GBA, with a real BIOS). Start from a cold boot, not from an old savestate.',
