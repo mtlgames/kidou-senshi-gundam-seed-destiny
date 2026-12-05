@@ -14,10 +14,10 @@ def test_menu_bank_replaces_the_japanese_value_strips():
     blob, patches = menu.build(rom, 0x900000)
     new = le.decompress(blob, 0)[0]
     expected = bytearray(old)
-    for off, text in menu.REGIONS:
-        want = menu.strip(text)
-        assert len(want) == 128
-        expected[off * 32:(off + 4) * 32] = want
+    for off, text, tiles in menu.REGIONS:
+        want = menu.strip(text, tiles)
+        assert len(want) == tiles * 32
+        expected[off * 32:(off + tiles) * 32] = want
     assert new == bytes(expected)
     assert new != old
     assert patches == [(menu.LITERAL, struct.pack('<I', 0x08900000))]
