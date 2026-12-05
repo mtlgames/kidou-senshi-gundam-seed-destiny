@@ -2,7 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9 - v1.2 prepared 2026-12-06 for GitHub Releases (the issue #2 fixes); tag and publication are recorded in the commit after the push.
+- **Phase:** 9 - [v1.2 published on GitHub Releases](https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny/releases/tag/v1.2)
+  on 2026-12-06 AEDT (2026-12-05 21:53:24 UTC), tag commit `e82597c`, patched CRC32 `45B4BC7A`.
 - **Done since v1.1:** TRAINING MENU fully translated (`tools/menu.py`, bank ROM 0x70648C, wording from the official USA Battle
   Assault bank 0x704004): STANCE, GUARD (OFF/AUTO GUARD/COUNTER), GRAB (SOFT/MID/HARD/NORMAL), HP/PS ARMOR
   (RECOVER/NORMAL), USE, THRUSTER. Stage-name plates squeeze names wider than the visible 120 px (Onogoro
@@ -18,7 +19,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Current build:** `build/gsd_en.gba`, 16 MiB, rebuilt 2026-12-06, SHA-1
   `b361a11e0bcd7b8474b5b2f021eaee7ad5a80f39`, CRC32 `45B4BC7A`.
 - **v1.2 release:** ZIP holds BPS + README only; BPS SHA-1 `0903728992ea0eec87f9d9d0660f9a226743b686`; notes
-  `docs/releases/v1.2.md`; patched hashes in `README.md`.
+  `docs/releases/v1.2.md`; patched hashes in `README.md`. Both published assets were downloaded back and are
+  byte-identical to the local artifacts (BPS `09037289…`, ZIP `b23b8d42…`).
 - **Next:** verify the combined title in game once a bonus-game save exists; verify CHALLENGE missions 2-10.
 - **Open bugs:** issue #2 (combined title unseen in game); CHALLENGE missions 2-10 not seen in game (locked until
   cleared); both disclosed in the release README.
