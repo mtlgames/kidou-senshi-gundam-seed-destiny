@@ -1,7 +1,8 @@
 """Training/pause menu word bank (standalone Le block at ROM 0x70648C).
 
 The bank is a continuous sequence of 32x8 4bpp word chunks; the menu draws a 32 or 64 px value
-at a tile offset into it. build(rom, at) -> (Le block, [(literal offset, new pointer)]) for build.py.
+at a tile offset into it. The official English menu bank (0x704004) gives the wording: CROUCH,
+JUMP, HARD, SOFT, NORMAL, COUNTER, BACK, FRONT. build(rom, at) -> (Le block, [(literal, pointer)]).
 """
 import struct
 
@@ -10,30 +11,48 @@ import pixfont
 
 BANK = 0x70648C
 LITERAL = 0x25B28  # 0x08025B16 loads 0x0870648C; build.py points it at the rebuilt block
-# tile offset -> (English text, tiles); offsets came from the training-menu OAM tiles.
-REGIONS = [(16, 'ARMORE', 4), (20, 'D', 4), (21, 'GUARD', 4), (25, 'GRAB', 4),
-           (91, 'DO', 4), (95, 'CROUCH', 4), (99, 'JUMP', 4),
-           (103, 'COM (GUARD)', 8), (111, 'COM (GRAB)', 8), (119, 'COM (NORM)', 8),
-           (136, 'DO', 4), (140, 'AUTO GUARD', 8), (152, 'CNTR', 8),
-           (157, 'LOW', 4), (161, 'HARD', 4), (165, 'NORM', 4), (171, 'LOW', 4),
-           (175, 'NORM', 4), (179, 'HARD', 4), (183, '', 4)]
+# tile offset -> (English text, tiles, tight); offsets came from the training-menu OAM tiles.
+REGIONS = [(16, 'ARMORE', 4, False), (20, 'D', 4, False), (21, 'GUARD', 4, False), (25, 'GRAB', 4, False),
+           (91, 'DO', 4, False), (95, 'CROUCH', 4, False), (99, 'JUMP', 4, False),
+           (103, 'COM (GUARD)', 8, False), (111, 'COM (GRAB)', 8, False), (119, 'COM (NORMAL)', 8, False),
+           (136, 'DO', 4, False), (140, 'AUTO GUARD', 8, False), (152, 'COUNTER', 8, False),
+           (157, 'SOFT', 4, False), (161, 'HARD', 4, False), (165, 'NORMAL', 4, True), (171, 'SOFT', 4, False),
+           (175, 'NORMAL', 4, True), (179, 'HARD', 4, False), (183, '', 4, False)]
 
 FILL = [7, 8, 9, 0xA, 0xA]  # the bank's per-row gradient; outline is 0xB
 OUTLINE = 0xB
+SPACE = 3
 
 
-def strip(text, tiles=4):
-    """tiles*8 x 8 4bpp strip in the menu's 5px font style."""
-    rows = pixfont.render(text, 'pilot')
+def strip(text, tiles=4, tight=False):
+    """tiles*8 x 8 4bpp strip in the menu's 5px font style; tight removes the 1px letter gap."""
     width = tiles * 8
-    assert len(rows[0]) <= width, '%r is %d px, slot is %d' % (text, len(rows[0]), width)
+    gap = 0 if tight else 1
+    ink = [[0] * width for _ in range(7)]
+    x = 1
+    for ch in text:
+        if ch == ' ':
+            x += SPACE
+            continue
+        rows = pixfont.GLYPHS[ch].split('|')
+        for y, row in enumerate(rows):
+            for i, c in enumerate(row):
+                if c == '#' and x + i < width:
+                    ink[y + 1][x + i] = 1
+        x += len(rows[0]) + gap
+    assert x <= width + 1, '%r is %d px, slot is %d' % (text, x, width)
     out = [[0] * width for _ in range(8)]
     for y in range(7):
-        for x, v in enumerate(rows[y]):
-            if v == 1:
-                out[y][x] = OUTLINE
-            elif v:
+        for x, v in enumerate(ink[y]):
+            if v:
                 out[y][x] = FILL[max(0, min(y - 1, 4))]
+    for y in range(8):
+        for x in range(width):
+            if out[y][x]:
+                continue
+            if any(0 <= y + dy < 7 and 0 <= x + dx < width and ink[y + dy][x + dx]
+                   for dy in (-1, 0, 1) for dx in (-1, 0, 1)):
+                out[y][x] = OUTLINE
     data = bytearray(tiles * 32)
     for t in range(tiles):
         for y in range(8):
@@ -44,7 +63,7 @@ def strip(text, tiles=4):
 
 def build(rom, at):
     data = bytearray(le.decompress(rom, BANK)[0])
-    for off, text, tiles in REGIONS:
-        data[off * 32:(off + tiles) * 32] = strip(text, tiles)
+    for off, text, tiles, tight in REGIONS:
+        data[off * 32:(off + tiles) * 32] = strip(text, tiles, tight)
     blob = le.compress(bytes(data))
     return blob, [(LITERAL, struct.pack('<I', 0x08000000 + at))]
