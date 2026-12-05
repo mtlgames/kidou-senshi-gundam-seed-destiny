@@ -45,6 +45,12 @@ SHA-1 64eea52cd909669a972c091869c5f47865863bc0, header `SEEDDESTINY` / B42J / ma
 - Cost: ceil(px/16) sprites per run, blank cells become `E1 E1`. Each text run starts on a cell boundary, so put
   `{num}` at a line start. Untranslated lines keep JP bytes with the real kanji bank pointer.
 
+## Shop POINTS (unresolved)
+- The shop total digit is OAM entry 67 on the first page (entry 70 on the US-item page), tile 828 for `0`.
+- Shop text object `0x03000CF8`; string index byte `0x03000D30`. The "not enough points" string is index 14, written by `0x08031DC4`.
+- Purchase/message selection around `0x0804B5xx` and `0x0804EC70`; the shop help/item table is IWRAM `0x03000FA0`.
+- Writing the `0x03000FA0` table or `0x03000C00-0x03000FFF` did not change the total; the EEPROM save is not stored raw in EWRAM/IWRAM. The points counter is still unknown.
+
 ## Archive and compression
 - Archive at 0x787970, lookup 0x08000CAC(group, item): u32 group offsets, u16 item offsets (`tools/arc.py`).
 - "Le" LZ blocks (`tools/le.py`): 'Le', size24, 00, then 2-bit op groups. Decoder is IWRAM 0x03005C10.
