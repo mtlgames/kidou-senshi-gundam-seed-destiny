@@ -13,9 +13,9 @@ BANK = 0x70648C
 LITERAL = 0x25B28  # 0x08025B16 loads 0x0870648C; build.py points it at the rebuilt block
 # tile offset -> (English text, tiles, tight); offsets came from the training-menu OAM tiles.
 REGIONS = [(16, 'ARMORE', 4, False), (20, 'D', 4, False), (21, 'GUARD', 4, False), (25, 'GRAB', 4, False),
-           (91, 'DO', 4, False), (95, 'CROUCH', 4, False), (99, 'JUMP', 4, False),
+           (91, 'USE', 4, False), (95, 'CROUCH', 4, False), (99, 'JUMP', 4, False),
            (103, 'COM (GUARD)', 8, False), (111, 'COM (GRAB)', 8, False), (119, 'COM (NORMAL)', 8, False),
-           (136, 'DO', 4, False), (140, 'AUTO GUARD', 8, False), (152, 'COUNTER', 8, False),
+           (136, 'ON', 4, False), (140, 'AUTO GUARD', 8, False), (152, 'COUNTER', 8, False),
            (157, 'SOFT', 4, False), (161, 'HARD', 4, False), (165, 'NORMAL', 4, True), (171, 'SOFT', 4, False),
            (175, 'NORMAL', 4, True), (179, 'HARD', 4, False), (183, '', 4, False)]
 
