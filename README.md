@@ -24,8 +24,9 @@ helps most.
 Known issues: CHALLENGE MODE missions 2-10 not checked in game. Title-logo colors use the original GBA palettes.
 The combined GUNDAM SEED + Battle Assault title (bonus game unlocked) is patched but not yet checked in game.
 
-v1.2 translates the TRAINING MENU settings, fits the long stage names inside their plate, and updates the combined
-GSD + Battle Assault title to the approved English logo. v1.1 fixed the scrambled title graphics reported in #1.
+v1.3 corrects the TRAINING MENU wording: every option now names what it actually does (ACTION, GUARD, TECH
+breakfall, THRUSTER INF.). v1.2 translated the TRAINING MENU, fitted the long stage names inside their plate, and
+updated the combined GSD + Battle Assault title to the approved English logo. v1.1 fixed the scrambled title graphics.
 
 Apply the patch to a clean Japanese ROM, not a ROM already patched with an earlier version. Existing EEPROM saves
 remain compatible; start from a cold boot instead of an old savestate. Tested with Mesen 2 using a GBA BIOS.
@@ -33,7 +34,7 @@ remain compatible; start from a cold boot instead of an old savestate. Tested wi
 | ROM | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
 | Japanese base (`1801 - Kidou Senshi Gundam Seed Destiny (J)(Caravan).gba`) | 8,388,608 bytes | `AA250CCA` | `fa72eb309a2c87d0cc50a00d0775950c` | `64eea52cd909669a972c091869c5f47865863bc0` |
-| English v1.2 result | 16,777,216 bytes | `45B4BC7A` | `be56f9dca0b19adfd0abfae82f4d6b94` | `b361a11e0bcd7b8474b5b2f021eaee7ad5a80f39` |
+| English v1.3 result | 16,777,216 bytes | `9E8F0CB9` | `66faeaadde6079d163ba060ecb3034f1` | `36634e36814bfc81d2835b1eec72e143c83386fb` |
 
 ## What's here
 
