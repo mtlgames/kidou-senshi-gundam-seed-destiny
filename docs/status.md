@@ -2,8 +2,8 @@
 
 Updated at the end of every session. Keep it to what the next session needs; history is in git.
 
-- **Phase:** 9 - v1.3 prepared 2026-12-06 for GitHub Releases (TRAINING MENU wording fix); tag and publication are
-  recorded in the commit after the push. v1.2 was published 2026-12-06 AEDT, tag commit `e82597c`.
+- **Phase:** 9 - [v1.3 published on GitHub Releases](https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny/releases/tag/v1.3)
+  on 2026-12-06 AEDT (2026-12-06 02:42:04 UTC), tag commit `9fcb7a9`, patched CRC32 `9E8F0CB9` (TRAINING MENU wording fix).
 - **v1.3 (TRAINING MENU wording):** v1.2 mapped the values to the wrong JP words (USE for 立ち, COM (GUARD/GRAB/NORMAL)
   for COM よわい/ふつう/つよい, AUTO for オールガード, SOFT/GRAB/MID/HARD for うけみ なし/ランダム/まえ/うしろ, blank
   THRUSTER むげん). Fixed from the game's sprite frames (ROM 0x0C0EE0 table, frames 3-21): ACTION (STAND/CROUCH/JUMP/
@@ -20,7 +20,8 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **Current build:** `build/gsd_en.gba`, 16 MiB, rebuilt 2026-12-06, SHA-1
   `36634e36814bfc81d2835b1eec72e143c83386fb`, CRC32 `9E8F0CB9`.
 - **v1.3 release:** ZIP holds BPS + README only; BPS SHA-1 `e17e401b7492cdc69ef650853ac5bb3de408833f`; notes
-  `docs/releases/v1.3.md`; patched hashes in `README.md`.
+  `docs/releases/v1.3.md`; patched hashes in `README.md`. Both published assets were downloaded back and are
+  byte-identical to the local artifacts (BPS `e17e401b…`, ZIP `d00e053a…`).
 - **Next:** verify the combined title in game once a bonus-game save exists; verify CHALLENGE missions 2-10.
 - **Open bugs:** issue #2 (combined title unseen in game); CHALLENGE missions 2-10 not seen in game (locked until
   cleared); both disclosed in the release README.
