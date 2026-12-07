@@ -1,0 +1,6 @@
+# from CHALLENGE MS select: confirm MS, NORMAL PLAY, settle on the pre-fight pause
+10 -
+6 a
+300 -
+6 a
+400 -

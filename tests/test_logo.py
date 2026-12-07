@@ -35,3 +35,19 @@ def test_combined_title_only_rewrites_the_gsd_logo():
         if (i // w) * 8 >= logo.COMBINED_BOX[1] + logo.COMBINED_BOX[3]:
             assert old == new, 'cell %d below the GSD logo changed' % i
     assert any(old != new for old, new in zip(orig_ent, ent)), 'GSD logo was not rewritten'
+    # issue #2: changed cells use the GSD logo palette only, or the cursor dims part of the logo
+    assert {new >> 12 for old, new in zip(orig_ent, ent) if old != new and new} == {logo.COMBINED_LOGO_PAL}
+
+
+def test_combined_title_hides_the_japanese_logo():
+    """issue #2: the old logo must not show through the transparent parts of the English art."""
+    rom = textmap.rom()
+    jp, en = logo.combined_decode(rom), logo.combined_art(rom)
+    x0, y0, bw, bh = logo.COMBINED_BOX
+    ax, ay = logo.COMBINED_ART[:2]
+    art = Image.open(Path(logo.ROOT) / 'assets/title-logo-review/official-logo.png').convert('RGBA').resize(
+        logo.COMBINED_ART[2:], Image.Resampling.LANCZOS)
+    leaks = [(x, y) for y in range(y0, y0 + bh) for x in range(x0, x0 + bw)
+             if jp.getpixel((x, y)) != (0, 0, 0) and en.getpixel((x, y)) != (0, 0, 0)
+             and not (0 <= x - ax < art.width and 0 <= y - ay < art.height and art.getpixel((x - ax, y - ay))[3] >= 128)]
+    assert not leaks, 'Japanese logo pixels left at %s' % leaks[:5]

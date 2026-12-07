@@ -12,8 +12,14 @@ Updated at the end of every session. Keep it to what the next session needs; his
   Wording ruling D10.
 - **Done in v1.2:** stage-name plates squeeze names wider than the visible 120 px; combined GSD + Battle Assault title
   uses the approved English logo (`tools/logo.py` `encode_combined`, archive group 0 items 13/14, palettes 0.5/0.6).
-- **Issue #2 (open, waiting on the user):** all three reported symptoms are fixed; the combined title still
-  needs a save with "US GUNDAM SEED" bought from the shop before it can be seen in game.
+- **Issue #2 follow-up (2026-12-07, unreleased):** reporter's bonus save = `work/states/issue2_bonus.sav` (their
+  emulator's EEPROM order; `issue2_bonus_mesen.sav` = every 8-byte word reversed, what Mesen loads). Combined title
+  now seen in game and fixed: the JP logo showed through the English art (box now cleared first) and palette 3 was
+  read from item 6 half 0 instead of half 1 (wrong colours); logo cells use palette 3 only. Both cursor states
+  checked JP | EN (`tools/routes/combined-title.txt`). CHALLENGE: 'line' rows moved 6 px right (ran into the
+  "N/10" counter, reporter shot of missions 2/3), LEVEL label 3 px left (touched AIR). Mission 1 checked in game;
+  missions 2-10 still unseen (this save has no clears; pinning 0x0200800A, the mission number, hangs the load).
+  Needs a v1.4 release once the user says so.
 - **Validation:** 15 tests passed. `tools/release.py --version 1.3` passed: cold-boot, title and title-menu smokes;
   visual-QA gate: `work/qa/v1.3/` (2 training sheets, every option JP | EN, both ok); the issue-1 and v1.2 manifests
   waived for this build (only `tools/menu.py` changed since v1.2); 0 Japanese runs; BPS made and re-verified.
@@ -22,10 +28,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **v1.3 release:** ZIP holds BPS + README only; BPS SHA-1 `e17e401b7492cdc69ef650853ac5bb3de408833f`; notes
   `docs/releases/v1.3.md`; patched hashes in `README.md`. Both published assets were downloaded back and are
   byte-identical to the local artifacts (BPS `e17e401b…`, ZIP `d00e053a…`).
-- **Next:** verify the combined title in game once a bonus-game save exists; verify CHALLENGE missions 2-10.
-- **Open bugs:** issue #2 (combined title unseen in game); CHALLENGE missions 2-10 not seen in game (locked until
-  cleared); both disclosed in the release README.
-- **Waiting on the user:** a save with "US GUNDAM SEED" bought from the shop (or the shop points address).
+- **Current build (unreleased, issue #2 follow-up):** rebuilt 2026-12-07, SHA-1
+  `d713229e5880166e065ebe1247fdc0746bc0565b`, 16 tests pass, smoke ok.
+- **Next:** user decision on v1.4 release; verify CHALLENGE missions 2-10 (a save with clears would do it).
+- **Open bugs:** CHALLENGE missions 2-10 not seen in game (locked until cleared).
 - **Shop POINTS hunt (2026-12-05):** not found. Shop text object 0x03000CF8, string index at 0x03000D30; the
   "not enough points" string is index 14, written at 0x08031DC4. Purchase/message selection runs around 0x0804B5xx
   and 0x0804EC70; the shop help/item table is IWRAM 0x03000FA0. The total digit is OAM entry 67 (initial page) / 70

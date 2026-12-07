@@ -109,7 +109,10 @@ def encode(rom, img):
 # --- Combined GSD + Battle Assault title (archive group 0: tiles 0.13, map 0.14)
 # The boot menu shown when the shop's "US GUNDAM SEED" item unlocks the bonus game.
 COMBINED = (13, 14)
-COMBINED_PALS = {2: (5, 0), 3: (6, 0)}  # map palette -> (group 0 item, 16-colour half)
+# map palette -> (group 0 item, 16-colour half): item 6 = highlighted logo, item 5 = the same indices dimmed.
+# Palette 3 is the GSD logo, palette 2 Battle Assault (checked against palette RAM in game, issue #2).
+COMBINED_PALS = {2: (6, 0), 3: (6, 1)}
+COMBINED_LOGO_PAL = 3
 COMBINED_BOX = (8, 14, 163, 59)          # original GSD logo: x, y, w, h
 COMBINED_ART = (8, 15, 163, 56)          # approved official art, same artwork as the main title
 
@@ -154,6 +157,10 @@ def combined_art(rom):
     with Image.open(ROOT / 'assets/title-logo-review/official-logo.png') as source:
         art = source.convert('RGBA').resize((COMBINED_ART[2], COMBINED_ART[3]), Image.Resampling.LANCZOS)
     px = img.load()
+    x0, y0, bw, bh = COMBINED_BOX
+    for y in range(y0, y0 + bh):  # drop the Japanese logo so it can't show through the art's transparent parts
+        for x in range(x0, x0 + bw):
+            px[x, y] = (0, 0, 0)
     for y in range(art.height):
         for x in range(art.width):
             r, g, b, a = art.getpixel((x, y))
@@ -184,19 +191,8 @@ def encode_combined(rom, img):
             if not any(v != (0, 0, 0) for v in cell):
                 ent[r * w + c] = 0
                 continue
-            best = None
-            for p in pals:
-                idx, err = [], 0
-                for rgb in cell:
-                    if rgb == (0, 0, 0):
-                        idx.append(0)
-                        continue
-                    k = min(range(1, 16), key=lambda i: dist(pals[p][i], rgb))
-                    idx.append(k)
-                    err += dist(pals[p][k], rgb)
-                if best is None or err < best[0]:
-                    best = (err, p, idx)
-            _, p, idx = best
+            p = COMBINED_LOGO_PAL  # one palette, so the logo dims and lights with the menu cursor as a whole
+            idx = [0 if rgb == (0, 0, 0) else min(range(1, 16), key=lambda i: dist(pals[p][i], rgb)) for rgb in cell]
             t = bytes(idx[i] | idx[i + 1] << 4 for i in range(0, 64, 2))
             if t not in index:
                 index[t] = len(tiles)
