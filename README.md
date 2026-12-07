@@ -22,9 +22,9 @@ helps most.
 | Bonus game "MS Gundam SEED Battle Assault" | Already English in the original, unchanged |
 
 Known issues: CHALLENGE MODE missions 2-10 not checked in game. Title-logo colors use the original GBA palettes.
-The combined GUNDAM SEED + Battle Assault title (bonus game unlocked) is patched but not yet checked in game.
 
-v1.3 corrects the TRAINING MENU wording: every option now names what it actually does (ACTION, GUARD, TECH
+v1.4 cleans up the combined GSD + Battle Assault title logo (old Japanese logo no longer shows through, correct
+colours) and spaces the CHALLENGE MODE mission text away from the mission counter. v1.3 corrects the TRAINING MENU wording: every option now names what it actually does (ACTION, GUARD, TECH
 breakfall, THRUSTER INF.). v1.2 translated the TRAINING MENU, fitted the long stage names inside their plate, and
 updated the combined GSD + Battle Assault title to the approved English logo. v1.1 fixed the scrambled title graphics.
 
@@ -34,7 +34,7 @@ remain compatible; start from a cold boot instead of an old savestate. Tested wi
 | ROM | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
 | Japanese base (`1801 - Kidou Senshi Gundam Seed Destiny (J)(Caravan).gba`) | 8,388,608 bytes | `AA250CCA` | `fa72eb309a2c87d0cc50a00d0775950c` | `64eea52cd909669a972c091869c5f47865863bc0` |
-| English v1.3 result | 16,777,216 bytes | `9E8F0CB9` | `66faeaadde6079d163ba060ecb3034f1` | `36634e36814bfc81d2835b1eec72e143c83386fb` |
+| English v1.4 result | 16,777,216 bytes | `C70509EB` | `88489c321c3dd17f813a6feb85746d00` | `d713229e5880166e065ebe1247fdc0746bc0565b` |
 
 ## What's here
 

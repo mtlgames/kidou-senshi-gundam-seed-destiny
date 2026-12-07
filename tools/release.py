@@ -19,12 +19,10 @@ sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
 KNOWN_ISSUES = [
-    'CHALLENGE MODE: only mission 1 of the pause-screen mission text was checked in-game; later missions use the '
-    'same English fragments but their layout was not verified.',
+    'CHALLENGE MODE: only mission 1 of the pause-screen mission text was checked in-game; the v1.4 spacing fix '
+    'for later missions was measured from a player screenshot, not seen in game.',
     'The approved official English title logo retains its small Japanese ruby lettering. Colors are adapted '
     'to the original GBA palettes.',
-    'The combined GUNDAM SEED + Battle Assault title screen was patched but could not be checked in game yet: '
-    'the bonus game must be bought (US GUNDAM SEED) in the shop first.',
     'The embedded bonus game "MS Gundam SEED Battle Assault" was already in English and is unchanged.',
 ]
 

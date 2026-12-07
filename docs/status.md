@@ -28,9 +28,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
 - **v1.3 release:** ZIP holds BPS + README only; BPS SHA-1 `e17e401b7492cdc69ef650853ac5bb3de408833f`; notes
   `docs/releases/v1.3.md`; patched hashes in `README.md`. Both published assets were downloaded back and are
   byte-identical to the local artifacts (BPS `e17e401b…`, ZIP `d00e053a…`).
-- **Current build (unreleased, issue #2 follow-up):** rebuilt 2026-12-07, SHA-1
-  `d713229e5880166e065ebe1247fdc0746bc0565b`, 16 tests pass, smoke ok.
-- **Next:** user decision on v1.4 release; verify CHALLENGE missions 2-10 (a save with clears would do it).
+- **v1.4 (2026-12-07):** the issue #2 follow-up above. Build SHA-1 `d713229e5880166e065ebe1247fdc0746bc0565b`,
+  CRC32 `C70509EB`; BPS SHA-1 `8bb95007738a719e21e9a13dc4b0680ef2aca46d`; notes `docs/releases/v1.4.md`;
+  visual QA `work/qa/v1.4/` (3 sheets ok), older manifests waived for this build.
+- **Next:** verify CHALLENGE missions 2-10 (a save with clears would do it).
 - **Open bugs:** CHALLENGE missions 2-10 not seen in game (locked until cleared).
 - **Shop POINTS hunt (2026-12-05):** not found. Shop text object 0x03000CF8, string index at 0x03000D30; the
   "not enough points" string is index 14, written at 0x08031DC4. Purchase/message selection runs around 0x0804B5xx
