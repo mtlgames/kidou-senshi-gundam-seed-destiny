@@ -30,7 +30,10 @@ Updated at the end of every session. Keep it to what the next session needs; his
   byte-identical to the local artifacts (BPS `e17e401b…`, ZIP `d00e053a…`).
 - **v1.4 (2026-12-07):** the issue #2 follow-up above. Build SHA-1 `d713229e5880166e065ebe1247fdc0746bc0565b`,
   CRC32 `C70509EB`; BPS SHA-1 `8bb95007738a719e21e9a13dc4b0680ef2aca46d`; notes `docs/releases/v1.4.md`;
-  visual QA `work/qa/v1.4/` (3 sheets ok), older manifests waived for this build.
+  visual QA `work/qa/v1.4/` (3 sheets ok), older manifests waived for this build. Published 2026-12-07 09:57:22 UTC
+  (https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny/releases/tag/v1.4); both assets downloaded back,
+  byte-identical. Replied on issue #2 asking for a mission 2+ screenshot or a save with clears; issue left open.
+  Pushing needs gh account `minhnhattonthat` active (`nathantonsoniq` gets 403).
 - **Next:** verify CHALLENGE missions 2-10 (a save with clears would do it).
 - **Open bugs:** CHALLENGE missions 2-10 not seen in game (locked until cleared).
 - **Shop POINTS hunt (2026-12-05):** not found. Shop text object 0x03000CF8, string index at 0x03000D30; the
