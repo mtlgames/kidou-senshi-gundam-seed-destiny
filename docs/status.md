@@ -40,8 +40,12 @@ Updated at the end of every session. Keep it to what the next session needs; his
   AIR label moved 2 px right (ran into BACK in mission 10, 1 px from LEVEL). "1 5-hit" (mission 8) is the game's
   own digit spacing, same in JP. Corrupt-save picture translated (`tools/savefail.py`, graphics.md #11), seen in game
   with `work/states/corrupt_mesen.sav` (one byte flipped). Build SHA-1 `51243539302fb4ce942a6e74f0a21d36b5e0528a`,
-  16 tests, smoke ok. Not released; issue not answered yet (needs the user).
-- **Next:** v1.5 release + issue #2 reply once the user says so.
+  16 tests, smoke ok.
+- **v1.5 (2026-12-08):** the follow-up above. CRC32 `A520A8EF`; BPS SHA-1 `b7b81b05a3b45e13c5045cd0c848d10dcbdba561`;
+  notes `docs/releases/v1.5.md`; visual QA `work/qa/v1.5/` (3 sheets ok), older manifests waived. Published
+  (https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny/releases/tag/v1.5); assets downloaded back,
+  byte-identical. Replied on issue #2 (thanked reporter); issue left open.
+- **Next:** QA flagged "BERSERK BACK" for バーサク後 (likely "after Berserk"); wording check.
 - **Open bugs:** none known.
 - **Shop POINTS hunt (2026-12-05):** not found. Shop text object 0x03000CF8, string index at 0x03000D30; the
   "not enough points" string is index 14, written at 0x08031DC4. Purchase/message selection runs around 0x0804B5xx
