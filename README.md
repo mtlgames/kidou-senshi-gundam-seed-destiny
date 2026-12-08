@@ -17,13 +17,15 @@ helps most.
 | Pilot and mobile suit name plates, stage names, shop items, mode descriptions | Translated |
 | TRAINING MENU settings (pause screen) | Translated |
 | Title screen | Official English logo (original small Japanese ruby retained); English copyright line |
-| CHALLENGE MODE mission text | Translated (only mission 1 checked in play; 2-10 unlock after clearing) |
+| CHALLENGE MODE mission text | Translated (all 10 missions checked in play) |
+| Corrupt-save screen | Translated |
 | Ending staff roll | Translated |
 | Bonus game "MS Gundam SEED Battle Assault" | Already English in the original, unchanged |
 
-Known issues: CHALLENGE MODE missions 2-10 not checked in game. Title-logo colors use the original GBA palettes.
+Known issues: Title-logo colors use the original GBA palettes.
 
-v1.4 cleans up the combined GSD + Battle Assault title logo (old Japanese logo no longer shows through, correct
+v1.5 translates the "save data is corrupted" screen and spaces the CHALLENGE MODE `AIR` label (all 10 missions now
+checked in game). v1.4 cleans up the combined GSD + Battle Assault title logo (old Japanese logo no longer shows through, correct
 colours) and spaces the CHALLENGE MODE mission text away from the mission counter. v1.3 corrects the TRAINING MENU wording: every option now names what it actually does (ACTION, GUARD, TECH
 breakfall, THRUSTER INF.). v1.2 translated the TRAINING MENU, fitted the long stage names inside their plate, and
 updated the combined GSD + Battle Assault title to the approved English logo. v1.1 fixed the scrambled title graphics.
@@ -34,7 +36,7 @@ remain compatible; start from a cold boot instead of an old savestate. Tested wi
 | ROM | Size | CRC32 | MD5 | SHA-1 |
 |---|---|---|---|---|
 | Japanese base (`1801 - Kidou Senshi Gundam Seed Destiny (J)(Caravan).gba`) | 8,388,608 bytes | `AA250CCA` | `fa72eb309a2c87d0cc50a00d0775950c` | `64eea52cd909669a972c091869c5f47865863bc0` |
-| English v1.4 result | 16,777,216 bytes | `C70509EB` | `88489c321c3dd17f813a6feb85746d00` | `d713229e5880166e065ebe1247fdc0746bc0565b` |
+| English v1.5 result | 16,777,216 bytes | `A520A8EF` | `9f804994247cf8509b8068805bfedfd3` | `51243539302fb4ce942a6e74f0a21d36b5e0528a` |
 
 ## What's here
 

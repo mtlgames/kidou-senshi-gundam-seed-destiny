@@ -19,8 +19,6 @@ sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
 KNOWN_ISSUES = [
-    'CHALLENGE MODE: only mission 1 of the pause-screen mission text was checked in-game; the v1.4 spacing fix '
-    'for later missions was measured from a player screenshot, not seen in game.',
     'The approved official English title logo retains its small Japanese ruby lettering. Colors are adapted '
     'to the original GBA palettes.',
     'The embedded bonus game "MS Gundam SEED Battle Assault" was already in English and is unchanged.',
