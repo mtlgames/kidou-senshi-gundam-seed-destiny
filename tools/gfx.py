@@ -12,6 +12,7 @@ import le  # noqa: E402
 import logo  # noqa: E402
 import pixfont  # noqa: E402
 import render  # noqa: E402
+import savefail  # noqa: E402
 import ticker  # noqa: E402
 
 # arc 4.82-4.109: pilot name plates, 13 tiles (104x8) in one row
@@ -231,6 +232,7 @@ def build(rom):
         out.append((4, i, stage_plate(fnt, name)))
     out += ticker.build(rom, fnt)
     out += credits.build(rom, fnt)
+    out += savefail.build(rom, fnt)
     for i, name in SHOP.items():
         out.append((20, i, shop_name(name)))
     out.append((2, 6, copyright_strip(rom, fnt)))

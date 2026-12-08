@@ -36,7 +36,7 @@ TEXT = {
 LABEL = {46: 'LEVEL'}     # レベル: 24 px before a number at x=32; drawn in the 5 px caps font
 # issue #2: a line on the top row ran into the "N/10" counter (ends x~32), and LEVEL touched an AIR label at x=32
 LINE_SHIFT = 6
-SHIFT = {'line': LINE_SHIFT, 'label': -3}
+SHIFT = {'line': LINE_SHIFT, 'label': -3, 38: 2}  # 38 AIR: ran into BACK (mission 10) and sat 1 px from LEVEL
 
 
 def cells_of(rows):
@@ -89,7 +89,7 @@ def build(rom, fnt, base):
         if kind == 'line':
             assert width <= 208 - LINE_SHIFT, (f, text, width)
         first = sorted(fr[f][1], key=lambda r: r[3])[0]
-        pal, x0, y0 = first[2] & 0xF000, first[3] + SHIFT.get(kind, 0), first[4]
+        pal, x0, y0 = first[2] & 0xF000, first[3] + SHIFT.get(f, SHIFT.get(kind, 0)), first[4]
         recs = []
         for k, cell in enumerate(cells_of(rows)):
             if not any(cell):

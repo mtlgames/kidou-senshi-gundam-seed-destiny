@@ -11,4 +11,4 @@ Addresses are for the dump in `rom.sha1` unless a note says otherwise.
 | File | Covers | State |
 |---|---|---|
 | text.md | encoding, control codes, pointer tables, renderer, kerning, archive, Le LZ | verified (identity/marker builds, extraction roundtrip) |
-| graphics.md | survey of every graphics text site and how each is rebuilt | verified in-game except CHALLENGE missions 2-10 |
+| graphics.md | survey of every graphics text site and how each is rebuilt | verified in-game |

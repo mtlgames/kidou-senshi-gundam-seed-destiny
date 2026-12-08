@@ -34,8 +34,15 @@ Updated at the end of every session. Keep it to what the next session needs; his
   (https://github.com/mtlgames/kidou-senshi-gundam-seed-destiny/releases/tag/v1.4); both assets downloaded back,
   byte-identical. Replied on issue #2 asking for a mission 2+ screenshot or a save with clears; issue left open.
   Pushing needs gh account `minhnhattonthat` active (`nathantonsoniq` gets 403).
-- **Next:** verify CHALLENGE missions 2-10 (a save with clears would do it).
-- **Open bugs:** CHALLENGE missions 2-10 not seen in game (locked until cleared).
+- **Issue #2, 2nd follow-up (2026-12-08, unreleased):** reporter sent a save with every mission cleared
+  (`work/states/issue2_v14clears.sav`; `_mesen.sav` = 8-byte words reversed, same as before) and a shot of the
+  untranslated corrupt-save screen. All 10 CHALLENGE missions now seen JP | EN (`work/qa/issue-2/chal-missions/`);
+  AIR label moved 2 px right (ran into BACK in mission 10, 1 px from LEVEL). "1 5-hit" (mission 8) is the game's
+  own digit spacing, same in JP. Corrupt-save picture translated (`tools/savefail.py`, graphics.md #11), seen in game
+  with `work/states/corrupt_mesen.sav` (one byte flipped). Build SHA-1 `51243539302fb4ce942a6e74f0a21d36b5e0528a`,
+  16 tests, smoke ok. Not released; issue not answered yet (needs the user).
+- **Next:** v1.5 release + issue #2 reply once the user says so.
+- **Open bugs:** none known.
 - **Shop POINTS hunt (2026-12-05):** not found. Shop text object 0x03000CF8, string index at 0x03000D30; the
   "not enough points" string is index 14, written at 0x08031DC4. Purchase/message selection runs around 0x0804B5xx
   and 0x0804EC70; the shop help/item table is IWRAM 0x03000FA0. The total digit is OAM entry 67 (initial page) / 70
